@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/psyren-web/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="PSYREN - trusted local services in Delhi. One App. Two Sides. One Connection.">
+  <meta name="theme-color" content="#0F2A1E">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PSYREN">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <title>PSYREN</title>
+  <style>
+    html,body{margin:0;height:100%;background:#0F2A1E}
+    #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+      background:linear-gradient(160deg,#0F2A1E,#1F4A35);transition:opacity .45s;z-index:10}
+    #boot img{width:84px;animation:sp 1.8s ease-in-out infinite}
+    #boot b{color:#E8C470;font:800 22px/1 sans-serif;letter-spacing:6px;padding-left:6px}
+    @keyframes sp{0%{transform:perspective(500px) rotateY(0)}60%,100%{transform:perspective(500px) rotateY(360deg)}}
+  </style>
+</head>
+<body>
+  <div id="boot"><img src="icons/logo_gold.png" alt=""><b>PSYREN</b></div>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var b = document.getElementById('boot');
+      if (!b) return;
+      b.style.opacity = 0;
+      setTimeout(function () { b.remove(); }, 500);
+    });
+  </script>
+</body>
+</html>
